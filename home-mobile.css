@@ -5,20 +5,35 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     color: var(--brown);
+    background: #f8f0e5;
   }
 
   .hero {
     min-height: auto;
     grid-template-columns: minmax(0, 1fr);
+    background:
+      radial-gradient(ellipse at 95% 0%, #eddcc5 0%, transparent 55%),
+      linear-gradient(160deg, #fffaf2, #f4eadc);
+    padding-bottom: 22px;
   }
 
   .hero-copy {
-    padding: 38px clamp(18px, 5.5vw, 32px) 30px;
+    padding: 36px clamp(18px, 5.5vw, 32px) 22px;
   }
 
   .hero-copy .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     margin-bottom: 12px;
     color: var(--brown);
+  }
+
+  .hero-copy .eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: currentColor;
   }
 
   .hero h1 {
@@ -46,6 +61,21 @@
     padding: 10px 14px;
   }
 
+  .hero .actions .button:not(.outline) {
+    background: linear-gradient(115deg, #80552d, #694320);
+    box-shadow: 0 5px 12px rgba(99, 61, 27, .18);
+  }
+
+  .hero .actions .button.outline {
+    background: rgba(255, 253, 249, .5);
+  }
+
+  .hero .actions .button:focus-visible,
+  .site-header .menu:focus-visible {
+    outline: 2px solid var(--brown);
+    outline-offset: 3px;
+  }
+
   .hero .trust {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
@@ -57,10 +87,27 @@
   }
 
   .hero .trust span {
-    padding: 4px;
+    padding: 6px;
+    border-radius: 7px;
+    background: #f8f0e5;
   }
 
   .hero-image {
     min-height: clamp(210px, 60vw, 380px);
+    margin-inline: clamp(18px, 5.5vw, 32px);
+    overflow: hidden;
+    border-radius: 22px;
+    box-shadow: 0 10px 24px rgba(79, 51, 27, .15);
+  }
+
+  .hero-image .note {
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: #392719;
+    font-size: 1rem;
+    transform: none;
   }
 }
